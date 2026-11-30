@@ -1,0 +1,18 @@
+name: Build Kali Live ISO
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y git live-build cdebootstrap curl
+      - name: Clone Kali live-build-config
+        run: git clone https://gitlab.com
+      - name: Build Live ISO
+        working-directory: ./live-build-config
+        run: sudo ./build.sh --variant default --verbose
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: kali-live-iso
+          path: live-build-config/images/*.iso
