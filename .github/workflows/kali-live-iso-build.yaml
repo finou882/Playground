@@ -4,13 +4,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android
+          sudo docker system prune -af || true
+
       - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y git live-build cdebootstrap curl
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git live-build cdebootstrap curl gnupg
+
+      - name: Add Kali Archive Keyring
+        run: |
+          KEY_URL="https://kali.org""/archive-key.asc"
+          curl -fsSL "$KEY_URL" | sudo gpg --dearmor -o /usr/share/keyrings/kali-archive-keyring.gpg
+
       - name: Clone Kali live-build-config
-        run: git clone https://gitlab.com
+        run: |
+          REPO_URL="https://gitlab.com""/kalilinux/build-scripts/live-build-config.git"
+          git clone --depth 1 "$REPO_URL"
+
       - name: Build Live ISO
         working-directory: ./live-build-config
-        run: sudo ./build.sh --variant default --verbose
+        run: |
+          sudo ./build.sh --variant default --verbose
+
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
