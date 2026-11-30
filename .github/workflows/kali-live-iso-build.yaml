@@ -16,12 +16,12 @@ jobs:
 
       - name: Add Kali Archive Keyring
         run: |
-          KEY_URL="https://kali.org""/archive-key.asc"
+          KEY_URL="https://archive.kali.org/archive-keyring.gpg"
           curl -fsSL "$KEY_URL" | sudo gpg --dearmor -o /usr/share/keyrings/kali-archive-keyring.gpg
 
       - name: Clone Kali live-build-config
         run: |
-          REPO_URL="https://gitlab.com""/kalilinux/build-scripts/live-build-config.git"
+          REPO_URL="https://gitlab.com/kalilinux/build-scripts/kali-live.git"
           git clone --depth 1 "$REPO_URL"
 
       - name: Build Live ISO
