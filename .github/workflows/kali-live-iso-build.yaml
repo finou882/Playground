@@ -25,7 +25,7 @@ jobs:
           git clone --depth 1 "$REPO_URL"
 
       - name: Build Live ISO
-        working-directory: ./live-build-config
+        working-directory: ./kali-live
         run: |
           sudo ./build.sh --variant default --verbose
 
@@ -33,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kali-live-iso
-          path: live-build-config/images/*.iso
+          path: kali-live/images/*.iso
