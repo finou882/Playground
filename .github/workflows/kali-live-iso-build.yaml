@@ -27,7 +27,7 @@ jobs:
       - name: Build Live ISO
         working-directory: ./kali-live
         run: |
-          sudo ./build.sh --variant default --verbose
+          sudo ./build.sh --variant default
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4
